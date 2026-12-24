@@ -122,8 +122,8 @@ Currently:
 <p align="center">
   <a href="https://app.hackthebox.com/public/users/859671">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/htb-badge-dark.svg" />
-      <img width="480" alt="Jerry's Hack The Box profile" src="./assets/htb-badge-light.svg" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jsouliss/jsouliss/main/assets/htb-badge-dark.svg" />
+      <img width="480" alt="Jerry's Hack The Box profile" src="https://raw.githubusercontent.com/jsouliss/jsouliss/main/assets/htb-badge-light.svg" />
     </picture>
   </a>
 </p>
