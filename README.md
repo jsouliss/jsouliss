@@ -121,7 +121,10 @@ Currently:
 
 <p align="center">
   <a href="https://app.hackthebox.com/public/users/859671">
-    <img src="https://www.hackthebox.com/badge/image/859671" alt="Jerry's Hack The Box profile" width="240" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/htb-badge-dark.svg" />
+      <img width="480" alt="Jerry's Hack The Box profile" src="./assets/htb-badge-light.svg" />
+    </picture>
   </a>
 </p>
 
