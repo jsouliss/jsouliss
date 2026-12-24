@@ -12,8 +12,7 @@ on:
   push:
     branches: ["**"]
     paths:
-      - scripts/htb_badge.py
-      - tests/**
+      - .github/htb-badge/**
       - .github/workflows/htb-badge.yml
 
 permissions:
@@ -36,10 +35,10 @@ jobs:
       - name: Test
         run: |
           python3 --version
-          python3 -m unittest discover -s tests
+          python3 -m unittest discover -s .github/htb-badge/tests
 
       - name: Render
-        run: python3 scripts/htb_badge.py --user-id "$HTB_USER_ID" --out-dir assets
+        run: python3 .github/htb-badge/htb_badge.py --user-id "$HTB_USER_ID" --out-dir assets
 
       - name: Commit if the cards changed
         run: |

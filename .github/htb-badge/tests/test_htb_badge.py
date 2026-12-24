@@ -1,10 +1,10 @@
-"""Tests for scripts/htb_badge.py.
+"""Tests for htb_badge.py, which sits in the folder above this one.
 
 Run from the repository root:
 
-    python3 -m unittest discover -s tests -v
+    python3 -m unittest discover -s .github/htb-badge/tests -v
 
-The JSON files in tests/fixtures are real responses captured from the
+The JSON files in fixtures/ are real responses captured from the
 endpoints the public Hack The Box profile page calls, trimmed to the
 fields that matter plus a few the script must ignore.
 """
@@ -24,9 +24,9 @@ from pathlib import Path
 from unittest import mock
 from xml.etree import ElementTree
 
-ROOT = Path(__file__).resolve().parent.parent
-FIXTURES = Path(__file__).resolve().parent / "fixtures"
-sys.path.insert(0, str(ROOT / "scripts"))
+HERE = Path(__file__).resolve().parent
+FIXTURES = HERE / "fixtures"
+sys.path.insert(0, str(HERE.parent))  # the folder that holds htb_badge.py
 
 import htb_badge as hb  # noqa: E402  (path set up above)
 
