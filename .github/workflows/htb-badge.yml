@@ -34,7 +34,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Test
-        run: python3 -m unittest discover -s tests
+        run: |
+          python3 --version
+          python3 -m unittest discover -s tests
 
       - name: Render
         run: python3 scripts/htb_badge.py --user-id "$HTB_USER_ID" --out-dir assets
