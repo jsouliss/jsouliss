@@ -5,7 +5,7 @@ Reads the same unauthenticated JSON the public profile page
 (https://app.hackthebox.com/public/users/<id>) loads, and writes one SVG
 per colour theme. Standard library only; no third-party packages.
 
-    python3 scripts/htb_badge.py --user-id 859671 --out-dir assets
+    python3 .github/htb-badge/htb_badge.py --user-id 859671 --out-dir assets
 """
 
 import argparse
