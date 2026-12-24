@@ -1,0 +1,24 @@
+{
+  "level": 50,
+  "levelTitle": "Professional",
+  "levelGrade": "1",
+  "rankImage": "https://htb-experience-prod-public-storage.s3.amazonaws.com/assets/ranks/svg/rank_professional.svg",
+  "rankImageBackground": "https://htb-experience-prod-public-storage.s3.amazonaws.com/assets/ranks/backgrounds/professional.svg",
+  "outroAnimation": "https://htb-experience-prod-public-storage.s3.amazonaws.com/assets/ranks/json/rank_professional_out.json",
+  "introAnimation": "https://htb-experience-prod-public-storage.s3.amazonaws.com/assets/ranks/json/rank_professional_in.json",
+  "totalExperiencePoints": 32320,
+  "levelExperiencePoints": 1118,
+  "experienceUntilNextLevel": 201,
+  "streakData": {
+    "counter": 0,
+    "currentExperiencePoints": 0,
+    "requiredExperiencePoints": 200,
+    "remainingExperiencePoints": 200,
+    "expiresAt": "2026-12-27T23:59:59.000Z",
+    "isCompleted": false,
+    "inDanger": false,
+    "maxStreak": 1,
+    "streakSavers": 3
+  },
+  "activeMultipliers": []
+}

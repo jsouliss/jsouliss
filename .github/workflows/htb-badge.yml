@@ -1,0 +1,60 @@
+name: Hack The Box badge
+
+# Redraws assets/htb-badge-{dark,light}.svg from the public Hack The Box
+# profile and commits them only when they changed.
+
+on:
+  schedule:
+    # Daily at 09:17 UTC. Off the hour on purpose: GitHub delays or drops
+    # scheduled runs that queue at :00.
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+  push:
+    branches: ["**"]
+    paths:
+      - scripts/htb_badge.py
+      - tests/**
+      - .github/workflows/htb-badge.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: htb-badge-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      # The number in https://app.hackthebox.com/public/users/<number>
+      HTB_USER_ID: "859671"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Test
+        run: |
+          python3 --version
+          python3 -m unittest discover -s tests
+
+      - name: Render
+        run: python3 scripts/htb_badge.py --user-id "$HTB_USER_ID" --out-dir assets
+
+      - name: Commit if the cards changed
+        run: |
+          git add -- assets/htb-badge-dark.svg assets/htb-badge-light.svg
+          if git diff --cached --quiet; then
+            echo "Cards are up to date; nothing to commit."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Update Hack The Box badge"
+          # If the branch moved while this job ran, replay the commit on top once.
+          git push origin "HEAD:${GITHUB_REF_NAME}" || {
+            git -c user.name="github-actions[bot]" \
+                -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          }
