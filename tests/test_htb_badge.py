@@ -335,6 +335,23 @@ class FetchJsonTests(ApiTestCase):
                     hb.fetch_json(api.base_url + "/thing")
                 self.assertEqual(len(api.requests), 1)
 
+    def test_error_replies_are_closed(self):
+        # An unclosed HTTPError leaks its connection; Python 3.14 warns about it.
+        for status in (403, 503):
+            with self.subTest(status=status):
+                raised = []  # kept alive, so garbage collection cannot close them for us
+
+                def refuse(request, timeout, status=status):
+                    error = hb.urllib.error.HTTPError(request.full_url, status, "refused", {}, io.BytesIO(b"{}"))
+                    raised.append(error)
+                    raise error
+
+                with mock.patch.object(hb.urllib.request, "urlopen", refuse):
+                    with self.assertRaises(hb.BadgeError):
+                        hb.fetch_json("https://example.invalid/thing")
+                self.assertTrue(raised)
+                self.assertEqual([error.fp.closed for error in raised], [True] * len(raised))
+
     def test_html_where_json_was_expected_is_an_error(self):
         page = (200, "text/html", b"<html><title>Just a moment...</title></html>")
         api = self.serve({"/thing": [page]})

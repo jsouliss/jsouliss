@@ -152,6 +152,7 @@ def fetch_json(url):
             with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
                 body = response.read(MAX_RESPONSE_BYTES + 1)
         except urllib.error.HTTPError as error:
+            error.close()  # it holds the connection open otherwise
             problem = "HTTP %d" % error.code
             if error.code == 429 or error.code >= 500:
                 continue
